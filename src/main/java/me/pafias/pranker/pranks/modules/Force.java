@@ -194,7 +194,7 @@ public class Force extends Prank {
         if (delta > 4) delta -= 9;
         if (delta < -4) delta += 9;
         // Scrolling up lowers the slot, and pushes them away
-        distance = Math.clamp(distance - delta * SCROLL_STEP, MIN_DISTANCE, RANGE);
+        distance = clampDistance(distance - delta * SCROLL_STEP);
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -277,7 +277,7 @@ public class Force extends Prank {
         final Player holder = getPlayer();
         grabbed = entity;
         pendingPull.clear();
-        distance = Math.clamp(center(entity).distance(holder.getEyeLocation()), MIN_DISTANCE, RANGE);
+        distance = clampDistance(center(entity).distance(holder.getEyeLocation()));
         if (entity instanceof Player player) {
             hadAllowFlight = player.getAllowFlight();
             // Otherwise the server kicks them for flying after a few seconds of hovering
@@ -383,6 +383,11 @@ public class Force extends Prank {
 
     private static Location center(Entity entity) {
         return entity.getLocation().add(0, entity.getHeight() / 2, 0);
+    }
+
+    // Math.clamp is Java 21+, the plugin still supports Java 17
+    private static double clampDistance(double value) {
+        return Math.max(MIN_DISTANCE, Math.min(RANGE, value));
     }
 
 }

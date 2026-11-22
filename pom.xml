@@ -23,6 +23,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.8.1</version>
+                <!-- source/target rather than release: paper-api is Java 21 bytecode, which release 17 can't read.
+                     This means javac won't flag Java 18+ APIs (e.g. Math.clamp), so avoid them by hand -->
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
