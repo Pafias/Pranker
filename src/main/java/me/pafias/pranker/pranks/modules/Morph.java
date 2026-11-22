@@ -443,6 +443,11 @@ public class Morph extends Prank {
             if (extras.length > 0)
                 throw new IllegalArgumentException("Can't customize " + bukkitType.name().toLowerCase());
             return Collections.emptyList();
+        } catch (NoSuchMethodError ex) {
+            // World#createEntity is 1.20.3+, older versions get the default look
+            if (extras.length > 0)
+                throw new IllegalArgumentException("Entity options require Minecraft 1.20.3 or newer");
+            return Collections.emptyList();
         }
         for (String extra : extras)
             applyExtra(dummy, bukkitType, extra);

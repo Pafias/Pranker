@@ -179,7 +179,8 @@ public final class Atmosphere {
         final WorldBorder border = Bukkit.createWorldBorder();
         border.setCenter(at.getX(), at.getZ());
         border.setSize(BORDER_RADIUS * 2);
-        border.setWarningTimeTicks(0);
+        // setWarningTimeTicks is 1.21.11+
+        border.setWarningTime(0);
         border.setWarningDistance((int) Math.ceil(BORDER_RADIUS / (1 - tint)));
         player.setWorldBorder(border);
     }

@@ -11,7 +11,6 @@ import me.pafias.putils.builders.PlayerProfileBuilder;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Bat;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -140,10 +139,10 @@ public class Schizo extends Prank {
     }
 
     private void sendGhostHit(Player player) {
-        Entity source = player.getWorld().spawn(player.getLocation(), Bat.class, e -> {
-            e.setInvisible(true);
-            e.setSilent(true);
-        });
+        // Not the spawn(..., Consumer) overload, that one is 1.20.2+. It's removed within the same tick anyway
+        final Bat source = player.getWorld().spawn(player.getLocation(), Bat.class);
+        source.setInvisible(true);
+        source.setSilent(true);
         player.damage(1, source);
         source.remove();
     }

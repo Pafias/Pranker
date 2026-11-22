@@ -37,6 +37,11 @@ public class PrankManager {
         if (victim == null || prankType == null)
             return;
 
+        // Checked before the prank class is even loaded, it may reference API this server doesn't have
+        if (!prankType.isSupported())
+            throw new UnsupportedOperationException(String.format("This prank requires Minecraft %s or newer",
+                    prankType.getMinVersion().getReleaseName()));
+
         final EnumMap<Pranks, Prank> victimPranks = activePranks.computeIfAbsent(victim, key -> new EnumMap<>(Pranks.class));
         if (victimPranks.containsKey(prankType))
             return;

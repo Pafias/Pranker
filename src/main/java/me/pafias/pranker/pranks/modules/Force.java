@@ -1,6 +1,7 @@
 package me.pafias.pranker.pranks.modules;
 
 import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.event.PacketListener;
 import com.github.retrooper.packetevents.event.PacketListenerCommon;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
@@ -15,6 +16,7 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDe
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSpawnEntity;
 import me.pafias.pranker.Victim;
+import me.pafias.pranker.utils.Compat;
 import me.pafias.pranker.pranks.Prank;
 import me.pafias.pranker.pranks.Pranks;
 import me.pafias.putils.Tasks;
@@ -101,10 +103,17 @@ public class Force extends Prank {
     private final Map<Integer, Vector> pendingPull = new HashMap<>();
     private BukkitTask task;
     private final NamespacedKey reachKey = new NamespacedKey(plugin, "force_reach");
+    // Raised so far away targets can be clicked directly. The attribute is 1.20.5+ (renamed in 1.21.2) and the
+    // key-based modifiers 1.21+; before that, grabbing by aiming near a target and clicking the air still works
+    private static final Attribute REACH = Compat.atLeast(ServerVersion.V_1_21)
+            ? Compat.constant(Attribute.class, "ENTITY_INTERACTION_RANGE", "PLAYER_ENTITY_INTERACTION_RANGE")
+            : null;
+    // 1.20.5+
+    private static final Sound THROW_SOUND = Compat.constant(Sound.class, "ENTITY_BREEZE_WIND_BURST", "ENTITY_ENDER_DRAGON_FLAP");
 
     @Override
     public void onStart() throws Exception {
-        final AttributeInstance reach = getPlayer().getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+        final AttributeInstance reach = REACH == null ? null : getPlayer().getAttribute(REACH);
         if (reach != null) {
             reach.removeModifier(reachKey);
             // Transient so it never gets saved to the player data
@@ -142,7 +151,7 @@ public class Force extends Prank {
         release(null);
         removeBox();
         falling.clear();
-        final AttributeInstance reach = getPlayer().getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+        final AttributeInstance reach = REACH == null ? null : getPlayer().getAttribute(REACH);
         if (reach != null)
             reach.removeModifier(reachKey);
     }
@@ -311,7 +320,7 @@ public class Force extends Prank {
         final LivingEntity entity = grabbed;
         if (entity == null || holder == null) return;
         release(holder.getEyeLocation().getDirection().multiply(THROW_SPEED).add(new Vector(0, 0.3, 0)));
-        holder.getWorld().playSound(holder.getLocation(), Sound.ENTITY_BREEZE_WIND_BURST, 1F, 0.8F);
+        holder.getWorld().playSound(holder.getLocation(), THROW_SOUND, 1F, 0.8F);
         entity.getWorld().spawnParticle(Particle.CLOUD, center(entity), 20, 0.3, 0.5, 0.3, 0.1);
     }
 

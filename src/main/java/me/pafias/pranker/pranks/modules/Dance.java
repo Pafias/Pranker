@@ -1,6 +1,7 @@
 package me.pafias.pranker.pranks.modules;
 
 import me.pafias.pranker.Victim;
+import me.pafias.pranker.utils.Compat;
 import me.pafias.pranker.pranks.Prank;
 import me.pafias.pranker.pranks.Pranks;
 import org.bukkit.*;
@@ -25,12 +26,18 @@ public class Dance extends Prank {
     }
 
     private final Random random;
+    // All renamed in 1.20.5
+    private static final PotionEffectType SLOWNESS = Compat.constant(PotionEffectType.class, "SLOWNESS", "SLOW");
+    private static final Particle DUST = Compat.constant(Particle.class, "DUST", "REDSTONE");
+    private static final Particle EFFECT = Compat.constant(Particle.class, "ENTITY_EFFECT", "SPELL_MOB");
+    private static final Particle INSTANT_EFFECT = Compat.constant(Particle.class, "INSTANT_EFFECT", "SPELL_INSTANT");
+
     private ArmorStand ball;
     private BukkitTask task;
 
     @Override
     public void onStart() {
-        getPlayer().addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 1000000, 3, false, false, false));
+        getPlayer().addPotionEffect(new PotionEffect(SLOWNESS, 1000000, 3, false, false, false));
         ball = (ArmorStand) getPlayer().getWorld().spawnEntity(getPlayer().getLocation().add(0, 3, 0), EntityType.ARMOR_STAND);
         ball.setVisible(false);
         ball.setGravity(false);
@@ -52,8 +59,8 @@ public class Dance extends Prank {
                 ball.teleport(getPlayer().getLocation().add(0, 3, 0));
                 ball.setHelmet(new ItemStack(glasses.get(random.nextInt(glasses.size()))));
                 Location loc = ball.getEyeLocation();
-                loc.getWorld().spawnParticle(Particle.ENTITY_EFFECT, loc, 64, 0, 0, 0, 1, Color.fromRGB(random.nextInt(255), random.nextInt(255), random.nextInt(255)));
-                loc.getWorld().spawnParticle(Particle.INSTANT_EFFECT, loc, 64, 0, 0, 0, 1, new Particle.Spell(Color.fromRGB(random.nextInt(255), random.nextInt(255), random.nextInt(255)), 1.0f));
+                spellParticle(loc, EFFECT);
+                spellParticle(loc, INSTANT_EFFECT);
                 loc.getWorld().spawnParticle(Particle.NOTE, loc.clone().add((random.nextDouble() - 0.5) * 4, (random.nextDouble() - 0.5) * 3, (random.nextDouble() - 0.5) * 4), 1);
                 loc.getWorld().playSound(loc, Sound.BLOCK_NOTE_BLOCK_GUITAR, 0.7f, random.nextFloat());
                 if (time % 5 == 0) {
@@ -78,7 +85,7 @@ public class Dance extends Prank {
                     float ratio = i * length / 80.0F;
                     Vector v = direction.clone().multiply(ratio);
                     rotateVector(v, rotation, rotation, rotation);
-                    loc.getWorld().spawnParticle(Particle.DUST, loc.add(v), 128, random.nextFloat(), random.nextFloat(), random.nextFloat(), new Particle.DustOptions(Color.fromRGB(random.nextInt(255), random.nextInt(255), random.nextInt(255)), 1));
+                    loc.getWorld().spawnParticle(DUST, loc.add(v), 128, random.nextFloat(), random.nextFloat(), random.nextFloat(), new Particle.DustOptions(Color.fromRGB(random.nextInt(255), random.nextInt(255), random.nextInt(255)), 1));
                     loc.subtract(v);
                 }
                 time--;
@@ -88,9 +95,23 @@ public class Dance extends Prank {
         }.runTaskTimer(plugin, 1, 1);
     }
 
+    /**
+     * Spell particles only take a color since 1.20.5 (entity effect) and 1.21.9 (instant effect)
+     */
+    private void spellParticle(Location loc, Particle particle) {
+        final Color color = Color.fromRGB(random.nextInt(255), random.nextInt(255), random.nextInt(255));
+        final Class<?> dataType = particle.getDataType();
+        if (dataType == Color.class)
+            loc.getWorld().spawnParticle(particle, loc, 64, 0, 0, 0, 1, color);
+        else if (dataType.getSimpleName().equals("Spell"))
+            loc.getWorld().spawnParticle(particle, loc, 64, 0, 0, 0, 1, new Particle.Spell(color, 1.0f));
+        else
+            loc.getWorld().spawnParticle(particle, loc, 64, 0, 0, 0, 1);
+    }
+
     @Override
     public void onStop() {
-        getPlayer().removePotionEffect(PotionEffectType.SLOWNESS);
+        getPlayer().removePotionEffect(SLOWNESS);
         if (task != null) {
             task.cancel();
             task = null;

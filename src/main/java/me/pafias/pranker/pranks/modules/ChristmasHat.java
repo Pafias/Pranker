@@ -1,6 +1,7 @@
 package me.pafias.pranker.pranks.modules;
 
 import me.pafias.pranker.Victim;
+import me.pafias.pranker.utils.Compat;
 import me.pafias.pranker.pranks.Prank;
 import me.pafias.pranker.pranks.Pranks;
 import me.pafias.putils.Tasks;
@@ -36,8 +37,11 @@ public class ChristmasHat extends Prank {
         });
     }
 
+    // Renamed in 1.20.5
+    private static final Particle DUST = Compat.constant(Particle.class, "DUST", "REDSTONE");
+
     private void particle(Location loc, boolean red) {
-        loc.getWorld().spawnParticle(Particle.DUST, loc, 128, new Particle.DustOptions(red ? Color.RED : Color.WHITE, 1));
+        loc.getWorld().spawnParticle(DUST, loc, 128, new Particle.DustOptions(red ? Color.RED : Color.WHITE, 1));
     }
 
     @Override

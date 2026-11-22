@@ -3,6 +3,7 @@ package me.pafias.pranker.pranks.modules;
 import me.pafias.pranker.Victim;
 import me.pafias.pranker.pranks.Prank;
 import me.pafias.pranker.pranks.Pranks;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -28,9 +29,15 @@ public class WeakArmor extends Prank {
         final PlayerInventory inventory = player.getInventory();
         for (EquipmentSlot slot : ARMOR_SLOTS) {
             final ItemStack item = inventory.getItem(slot);
-            if (item.isEmpty()) continue;
+            // ItemStack#isEmpty is 1.20+
+            if (item == null || item.getType().isAir()) continue;
             inventory.setItem(slot, null);
-            player.broadcastSlotBreak(slot);
+            try {
+                player.broadcastSlotBreak(slot);
+            } catch (NoSuchMethodError ex) {
+                // 1.19+, older versions just get the sound
+                player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, 0.8F, 0.8F + (float) Math.random() * 0.4F);
+            }
         }
     }
 

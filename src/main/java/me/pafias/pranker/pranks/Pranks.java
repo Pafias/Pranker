@@ -1,10 +1,10 @@
 package me.pafias.pranker.pranks;
 
-import lombok.AllArgsConstructor;
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import lombok.Getter;
+import me.pafias.pranker.utils.Compat;
 
 @Getter
-@AllArgsConstructor
 public enum Pranks {
 
     CAT("cat", "Cat", "Turns you into a cat"),
@@ -32,22 +32,40 @@ public enum Pranks {
     CAGE("cage", "Cage", "Cages the player", "[block]"),
     POPULAR("popular", "Popular", "Sends villagers to the player"),
     JUMPSCARE("jumpscare", "Jumpscare", "Jumpscare the player with an elder guardian"),
-    DISK_SPACE_WARNING("diskspacewarning", "Disk Space Warning", "Warns the player about low disk space (26.1+)"),
+    DISK_SPACE_WARNING("diskspacewarning", "Disk Space Warning", "Warns the player about low disk space", null, ServerVersion.V_26_1),
     TIMELAPSE("timelapse", "Timelapse", "Quickly cycles the world time"),
     FORCEFIELD("forcefield", "Forcefield", "Flings players back when they get too close to the player", "[radius] [exempt players...]"),
     WEAK_ARMOR("weakarmor", "Weak Armor", "The player's armor breaks instantly when they get hit"),
     RESPECT("respect", "Respect", "Makes nearby players bow to the player (only the player sees it)", "[radius]"),
     MORPH("morph", "Morph", "Disguises the player as another entity", "[entity] [options...]"),
-    FORCE("force", "Force", "Hold right-click on someone to grab them, scroll to push/pull, left-click to throw"),
-    HORROR("horror", "Horror", "Slowly turns Minecraft into a horror game for the player", "[self|<skin>] [shadow] [fast] [debug]");
+    FORCE("force", "Force", "Hold right-click on someone to grab them, scroll to push/pull, left-click to throw", null, ServerVersion.V_1_19_4),
+    HORROR("horror", "Horror", "Slowly turns Minecraft into a horror game for the player", "[self|<skin>] [shadow] [fast] [debug]", ServerVersion.V_1_20);
 
     private final String id;
     private final String name;
     private final String description;
     private final String argsUsage;
+    // Oldest server version the prank works on, null if it works on every version the plugin supports
+    private final ServerVersion minVersion;
 
     Pranks(String id, String name, String description) {
-        this(id, name, description, null);
+        this(id, name, description, null, null);
+    }
+
+    Pranks(String id, String name, String description, String argsUsage) {
+        this(id, name, description, argsUsage, null);
+    }
+
+    Pranks(String id, String name, String description, String argsUsage, ServerVersion minVersion) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.argsUsage = argsUsage;
+        this.minVersion = minVersion;
+    }
+
+    public boolean isSupported() {
+        return minVersion == null || Compat.atLeast(minVersion);
     }
 
     public static Pranks parse(String input) {

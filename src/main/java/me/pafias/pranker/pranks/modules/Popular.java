@@ -34,11 +34,11 @@ public class Popular extends Prank {
                 final Location spawnLocation = playerLocation.add(playerDirection.multiply(-5));
                 final int highestY = spawnLocation.getWorld().getHighestBlockYAt(spawnLocation);
                 spawnLocation.setY(highestY);
-                spawnLocation.getWorld().spawn(spawnLocation, Villager.class, villager -> {
-                    villagers.add(villager);
-                    villager.setCustomNameVisible(true);
-                    villager.customName(CC.a("&7&lFan of " + getPlayer().getName()));
-                });
+                // Not the spawn(..., Consumer) overload, that one is 1.20.2+
+                final Villager villager = spawnLocation.getWorld().spawn(spawnLocation, Villager.class);
+                villagers.add(villager);
+                villager.setCustomNameVisible(true);
+                villager.customName(CC.a("&7&lFan of " + getPlayer().getName()));
             }
         });
         pathFinding = Tasks.runRepeatingSync(20, 10, () -> {

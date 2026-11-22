@@ -38,6 +38,7 @@ public class PrankCommand implements CommandExecutor, TabExecutor {
         if (args.length == 1) {
             sender.sendMessage(CC.tf("&c/%s <player> <prank> [options|stop]", label));
             String pranks = Arrays.stream(Pranks.values())
+                    .filter(Pranks::isSupported)
                     .map(p -> p.getArgsUsage() == null ? p.getId() : p.getId() + " &7" + p.getArgsUsage() + "&b")
                     .collect(Collectors.joining(", "));
             sender.sendMessage(CC.tf("&6Available pranks: &b%s", pranks));
@@ -100,6 +101,7 @@ public class PrankCommand implements CommandExecutor, TabExecutor {
             List<String> list = new ArrayList<>();
             list.add("stop");
             list.addAll(java.util.Arrays.stream(Pranks.values())
+                    .filter(Pranks::isSupported)
                     .map(Pranks::getId)
                     .filter(i -> i.toLowerCase().startsWith(args[1].toLowerCase()))
                     .toList());
