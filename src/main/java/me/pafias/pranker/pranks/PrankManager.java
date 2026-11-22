@@ -126,6 +126,7 @@ public class PrankManager {
             case RESPECT -> new Respect(victim, args);
             case MORPH -> new Morph(victim, args);
             case FORCE -> new Force(victim);
+            case HORROR -> new Horror(victim, args);
         };
     }
 

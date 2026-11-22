@@ -38,7 +38,8 @@ public enum Pranks {
     WEAK_ARMOR("weakarmor", "Weak Armor", "The player's armor breaks instantly when they get hit"),
     RESPECT("respect", "Respect", "Makes nearby players bow to the player (only the player sees it)", "[radius]"),
     MORPH("morph", "Morph", "Disguises the player as another entity", "[entity] [options...]"),
-    FORCE("force", "Force", "Hold right-click on someone to grab them, scroll to push/pull, left-click to throw");
+    FORCE("force", "Force", "Hold right-click on someone to grab them, scroll to push/pull, left-click to throw"),
+    HORROR("horror", "Horror", "Slowly turns Minecraft into a horror game for the player", "[self|<skin>] [shadow] [fast] [debug]");
 
     private final String id;
     private final String name;

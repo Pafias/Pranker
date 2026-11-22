@@ -4,7 +4,7 @@ main: me.pafias.pranker.Pranker
 api-version: 1.17
 author: Pafias
 description: Pranker
-softdepend: [ packetevents ]
+softdepend: [ packetevents, voicechat ]
 commands:
   prank:
     usage: /prank <player> <prank> [options|stop]

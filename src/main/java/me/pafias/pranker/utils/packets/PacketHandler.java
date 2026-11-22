@@ -33,6 +33,8 @@ public interface PacketHandler {
 
     void explosion(Player player, double x, double y, double z);
 
+    void spawnLightning(Player player, int id, UUID uuid, double x, double y, double z);
+
     void spawnGuardianBeam(Player player, int id, UUID uuid, Location location, int targetId);
 
 }

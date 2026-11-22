@@ -7,6 +7,7 @@ import me.pafias.pranker.commands.PrankCommand;
 import me.pafias.pranker.listeners.JoinQuitListener;
 import me.pafias.pranker.pranks.PrankManager;
 import me.pafias.pranker.utils.packets.*;
+import me.pafias.pranker.voicechat.VoicechatHook;
 import me.pafias.putils.pUtils;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -40,6 +41,10 @@ public final class Pranker extends JavaPlugin {
             packetHandler = new PacketHandler1_21_9(); // 1.21.9 - latest
 
         register();
+        if (getServer().getPluginManager().isPluginEnabled("voicechat"))
+            VoicechatHook.register(plugin);
+        else
+            getLogger().info("Simple Voice Chat not found, the Horror prank will use vanilla sounds");
         getServer().getOnlinePlayers().forEach(p -> playerManager.addPlayer(p));
     }
 

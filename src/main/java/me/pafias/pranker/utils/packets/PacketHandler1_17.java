@@ -164,6 +164,20 @@ public class PacketHandler1_17 implements PacketHandler {
     }
 
     @Override
+    public void spawnLightning(Player player, int id, UUID uuid, double x, double y, double z) {
+        // The client renders the bolt, sky flash and thunder sound by itself
+        PacketEvents.getAPI().getPlayerManager().sendPacket(player, new WrapperPlayServerSpawnEntity(
+                id,
+                uuid,
+                EntityTypes.LIGHTNING_BOLT,
+                new com.github.retrooper.packetevents.protocol.world.Location(x, y, z, 0, 0),
+                0,
+                0,
+                Vector3d.zero()
+        ));
+    }
+
+    @Override
     public void explosion(Player player, double x, double y, double z) {
         PacketEvents.getAPI().getPlayerManager().sendPacket(player, new WrapperPlayServerExplosion(
                 new Vector3d(
