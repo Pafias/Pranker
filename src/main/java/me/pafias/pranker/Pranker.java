@@ -4,6 +4,7 @@ import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import lombok.Getter;
 import me.pafias.pranker.commands.PrankCommand;
+import me.pafias.pranker.leash.LeashManager;
 import me.pafias.pranker.listeners.JoinQuitListener;
 import me.pafias.pranker.pranks.PrankManager;
 import me.pafias.pranker.utils.packets.*;
@@ -51,17 +52,22 @@ public final class Pranker extends JavaPlugin {
     private PacketHandler packetHandler;
     private PlayerManager playerManager;
     private PrankManager prankManager;
+    private LeashManager leashManager;
 
     private void register() {
         final PluginManager pm = getServer().getPluginManager();
         pm.registerEvents(new JoinQuitListener(plugin), plugin);
         playerManager = new PlayerManager();
         prankManager = new PrankManager(plugin);
+        leashManager = new LeashManager();
+        pm.registerEvents(leashManager, plugin);
         getCommand("prank").setExecutor(new PrankCommand(plugin));
     }
 
     @Override
     public void onDisable() {
+        if (leashManager != null)
+            leashManager.shutdown();
         getServer().getScheduler().cancelTasks(plugin);
         playerManager.getPlayers().forEach(Victim::stopPranks);
     }

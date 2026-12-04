@@ -15,3 +15,6 @@ permissions:
   prank:
     description: Permission to use the prank command
     default: op
+  prank.leash:
+    description: Lets you put players on a lead by right-clicking them while holding one
+    default: op
