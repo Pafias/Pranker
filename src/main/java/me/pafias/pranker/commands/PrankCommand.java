@@ -6,6 +6,7 @@ import me.pafias.pranker.pranks.Pranks;
 import me.pafias.pranker.pranks.modules.Horror;
 import me.pafias.pranker.pranks.modules.Morph;
 import me.pafias.pranker.pranks.modules.Pose;
+import me.pafias.pranker.pranks.modules.StalkerPrank;
 import me.pafias.putils.CC;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
@@ -77,9 +78,9 @@ public class PrankCommand implements CommandExecutor, TabExecutor {
         } else {
             try {
                 if (args.length >= 3)
-                    plugin.getPrankManager().addPlayer(target, prankType, Arrays.copyOfRange(args, 2, args.length));
+                    plugin.getPrankManager().addPlayer(target, prankType, sender, Arrays.copyOfRange(args, 2, args.length));
                 else
-                    plugin.getPrankManager().addPlayer(target, prankType);
+                    plugin.getPrankManager().addPlayer(target, prankType, sender);
                 sender.sendMessage(CC.tf("&aActivated prank &b%s &aon &d%s", prankType.getName(), target.getPlayer().getName()));
             } catch (Exception e) {
                 sender.sendMessage(CC.t("&cFailed to activate the prank: " + e.getMessage()));
@@ -136,6 +137,8 @@ public class PrankCommand implements CommandExecutor, TabExecutor {
                         .toList();
             if (prankType == Pranks.HORROR)
                 return Horror.options(args);
+            if (prankType == Pranks.STALKER)
+                return StalkerPrank.options(args);
             if (prankType.getArgsUsage() != null && args.length == 3)
                 return Collections.singletonList(prankType.getArgsUsage());
             return Collections.emptyList();

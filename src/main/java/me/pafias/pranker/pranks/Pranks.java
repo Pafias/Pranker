@@ -39,7 +39,8 @@ public enum Pranks {
     RESPECT("respect", "Respect", "Makes nearby players bow to the player (only the player sees it)", "[radius]"),
     MORPH("morph", "Morph", "Disguises the player as another entity", "[entity] [options...]"),
     FORCE("force", "Force", "Hold right-click on someone to grab them, scroll to push/pull, left-click to throw", null, ServerVersion.V_1_19_4),
-    HORROR("horror", "Horror", "Slowly turns Minecraft into a horror game for the player", "[self|<skin>] [shadow] [fast] [debug]", ServerVersion.V_1_20);
+    HORROR("horror", "Horror", "Slowly turns Minecraft into a horror game for the player", "[self|<skin>] [shadow] [fast] [debug]", ServerVersion.V_1_20),
+    STALKER("stalker", "Stalker", "An NPC always stands at a distance staring at the player, and walks after them", "[self|<skin>]");
 
     private final String id;
     private final String name;

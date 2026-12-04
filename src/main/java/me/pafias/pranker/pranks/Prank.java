@@ -3,10 +3,12 @@ package me.pafias.pranker.pranks;
 import lombok.Getter;
 import me.pafias.pranker.Pranker;
 import me.pafias.pranker.Victim;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 @Getter
 public abstract class Prank implements Listener {
@@ -16,6 +18,9 @@ public abstract class Prank implements Listener {
     private final Pranks type;
     private final Victim victim;
     private final String[] args;
+    // Whoever started the prank, if known
+    @Nullable
+    private CommandSender initiator;
 
     protected Prank(Pranks type, Victim victim) {
         this.type = type;
@@ -39,6 +44,10 @@ public abstract class Prank implements Listener {
 
     public String getDescription() {
         return type.getDescription();
+    }
+
+    void setInitiator(@Nullable CommandSender initiator) {
+        this.initiator = initiator;
     }
 
     public Player getPlayer() {

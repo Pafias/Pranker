@@ -3,7 +3,9 @@ package me.pafias.pranker.pranks;
 import me.pafias.pranker.Pranker;
 import me.pafias.pranker.Victim;
 import me.pafias.pranker.pranks.modules.*;
+import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -34,6 +36,13 @@ public class PrankManager {
     }
 
     public void addPlayer(Victim victim, Pranks prankType, @NotNull String... args) throws Exception {
+        addPlayer(victim, prankType, (CommandSender) null, args);
+    }
+
+    /**
+     * @param initiator whoever started the prank, which some pranks show things to as well
+     */
+    public void addPlayer(Victim victim, Pranks prankType, @Nullable CommandSender initiator, @NotNull String... args) throws Exception {
         if (victim == null || prankType == null)
             return;
 
@@ -47,6 +56,7 @@ public class PrankManager {
             return;
 
         final Prank prank = createPrank(prankType, victim, args);
+        prank.setInitiator(initiator);
         victimPranks.put(prankType, prank);
 
         try {
@@ -132,6 +142,7 @@ public class PrankManager {
             case MORPH -> new Morph(victim, args);
             case FORCE -> new Force(victim);
             case HORROR -> new Horror(victim, args);
+            case STALKER -> new StalkerPrank(victim, args);
         };
     }
 
