@@ -123,3 +123,9 @@ other players will not see the prank happening, or it will not affect other play
     - Options customize the mob, like `black`, `baby` or `collarcolor=red`
 - Force
     - Gravity gun: hold right-click on someone to grab them, scroll to push/pull them and left-click to throw them
+- Advancement (C) `[type=<type>] [icon=<item>] <title>`
+    - Pops up a fake "Advancement Made!" toast on the player's screen with your own title (& color codes work)
+    - `type=` is `task` (default), `goal` or `challenge` (purple frame and the challenge jingle), `icon=` is any item
+      (grass block by default)
+    - e.g. `/prank Steve advancement type=challenge icon=dirt &6Dirt Connoisseur`
+    - (C): only the player sees it, and the advancement is not actually granted

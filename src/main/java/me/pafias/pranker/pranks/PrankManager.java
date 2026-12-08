@@ -143,6 +143,7 @@ public class PrankManager {
             case FORCE -> new Force(victim);
             case HORROR -> new Horror(victim, args);
             case STALKER -> new StalkerPrank(victim, args);
+            case ADVANCEMENT -> new Advancement(victim, args);
         };
     }
 

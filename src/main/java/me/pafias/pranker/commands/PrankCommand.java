@@ -3,6 +3,7 @@ package me.pafias.pranker.commands;
 import me.pafias.pranker.Pranker;
 import me.pafias.pranker.Victim;
 import me.pafias.pranker.pranks.Pranks;
+import me.pafias.pranker.pranks.modules.Advancement;
 import me.pafias.pranker.pranks.modules.Horror;
 import me.pafias.pranker.pranks.modules.Morph;
 import me.pafias.pranker.pranks.modules.Pose;
@@ -139,6 +140,8 @@ public class PrankCommand implements CommandExecutor, TabExecutor {
                 return Horror.options(args);
             if (prankType == Pranks.STALKER)
                 return StalkerPrank.options(args);
+            if (prankType == Pranks.ADVANCEMENT)
+                return Advancement.options(args);
             if (prankType.getArgsUsage() != null && args.length == 3)
                 return Collections.singletonList(prankType.getArgsUsage());
             return Collections.emptyList();
