@@ -17,13 +17,20 @@ public class Forcefield extends Prank {
     public Forcefield(Victim victim, String... args) {
         super(Pranks.FORCEFIELD, victim, args);
         radius = intArg(0, 5, 1, 50, "radius");
+        // Players after the radius are exempt, unless "only" comes first: then only those players are pushed
+        int start = 1;
+        if (args != null && args.length > 1 && args[1].equalsIgnoreCase("only")) {
+            onlyListed = true;
+            start = 2;
+        } else onlyListed = false;
         if (args != null)
-            for (int i = 1; i < args.length; i++)
-                exempt.add(args[i].toLowerCase());
+            for (int i = start; i < args.length; i++)
+                listed.add(args[i].toLowerCase());
     }
 
     private final int radius;
-    private final Set<String> exempt = new HashSet<>();
+    private final boolean onlyListed;
+    private final Set<String> listed = new HashSet<>();
     private final Map<UUID, Long> lastFling = new HashMap<>();
     private BukkitTask task;
 
@@ -39,7 +46,7 @@ public class Forcefield extends Prank {
             for (Player player : center.getWorld().getPlayers()) {
                 if (player.equals(victim)) continue;
                 if (player.getGameMode() == GameMode.SPECTATOR) continue;
-                if (exempt.contains(player.getName().toLowerCase())) continue;
+                if (listed.contains(player.getName().toLowerCase()) != onlyListed) continue;
                 if (player.getLocation().distanceSquared(center) > radiusSquared) continue;
                 // Give the fling time to carry them out before pushing again
                 final Long last = lastFling.get(player.getUniqueId());

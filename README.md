@@ -110,7 +110,7 @@ other players will not see the prank happening, or it will not affect other play
     - Only works on 26.1 and newer
 - Timelapse (C)
     - Makes the day/night cycle fly by for the player
-- Forcefield `[radius] [exempt players...]`
+- Forcefield `[radius] [only] [players...]` (listed players are exempt, or with `only`, the only ones pushed)
     - Flings other players back when they get too close to the player (5 block radius by default)
     - Players listed after the radius are not affected
 - WeakArmor

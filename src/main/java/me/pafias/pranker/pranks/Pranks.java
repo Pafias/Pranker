@@ -34,7 +34,7 @@ public enum Pranks {
     JUMPSCARE("jumpscare", "Jumpscare", "Jumpscare the player with an elder guardian"),
     DISK_SPACE_WARNING("diskspacewarning", "Disk Space Warning", "Warns the player about low disk space", null, ServerVersion.V_26_1),
     TIMELAPSE("timelapse", "Timelapse", "Quickly cycles the world time"),
-    FORCEFIELD("forcefield", "Forcefield", "Flings players back when they get too close to the player", "[radius] [exempt players...]"),
+    FORCEFIELD("forcefield", "Forcefield", "Flings players back when they get too close to the player", "[radius] [only] [players...]"),
     WEAK_ARMOR("weakarmor", "Weak Armor", "The player's armor breaks instantly when they get hit"),
     RESPECT("respect", "Respect", "Makes nearby players bow to the player (only the player sees it)", "[radius]"),
     MORPH("morph", "Morph", "Disguises the player as another entity", "[entity] [options...]"),

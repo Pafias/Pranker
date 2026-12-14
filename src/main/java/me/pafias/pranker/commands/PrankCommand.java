@@ -131,11 +131,13 @@ public class PrankCommand implements CommandExecutor, TabExecutor {
                 return Morph.options(args[2], args[args.length - 1]);
             if (prankType == Pranks.POSE && args.length == 3)
                 return Pose.poses(args[2]);
-            if (prankType == Pranks.FORCEFIELD && args.length >= 4)
-                return plugin.getServer().getOnlinePlayers().stream()
-                        .map(Player::getName)
-                        .filter(s -> s.toLowerCase().startsWith(args[args.length - 1].toLowerCase()))
-                        .toList();
+            if (prankType == Pranks.FORCEFIELD && args.length >= 4) {
+                final String last = args[args.length - 1].toLowerCase();
+                final List<String> names = new ArrayList<>();
+                if (args.length == 4) names.add("only");
+                plugin.getServer().getOnlinePlayers().forEach(p -> names.add(p.getName()));
+                return names.stream().filter(s -> s.toLowerCase().startsWith(last)).toList();
+            }
             if (prankType == Pranks.HORROR)
                 return Horror.options(args);
             if (prankType == Pranks.STALKER)
